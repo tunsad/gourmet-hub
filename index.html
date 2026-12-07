@@ -1,0 +1,975 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GourmetHub - Hệ thống Đặt món Ẩm thực Trực tuyến & POS Quản lý Nhà hàng Cao cấp với giao diện Dark Mode sang trọng. Đặt burger thượng hạng, pizza thủ công, bít tết và ẩm thực châu Á với dịch vụ giao hàng nhanh chóng.">
+  <meta name="keywords" content="đặt món ăn, giao đồ ăn, POS nhà hàng, đặt món trực tuyến, burger cao cấp, giao hàng nhanh, quản lý nhà hàng">
+  <meta name="author" content="GourmetHub">
+  <meta name="theme-color" content="#0d0f12">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GourmetHub - Đặt Món Trực Tuyến & POS Nhà Hàng Đẳng Cấp">
+  <meta property="og:description" content="Thưởng thức các món ăn thượng hạng và quản lý vận hành nhà hàng với bảng điều khiển POS thời gian thực.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&auto=format&fit=crop&q=80">
+  
+  <title>GourmetHub — Đặt Món Trực Tuyến & POS Quản Lý Nhà Hàng</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Schema.org JSON-LD for SEO & AI Search Engine Optimization (AEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Nhà hàng & Giao món GourmetHub",
+    "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&auto=format&fit=crop&q=80",
+    "priceRange": "$$",
+    "telephone": "+84-1900-6868",
+    "servesCuisine": ["Mỹ", "Ý", "Châu Á", "Ẩm thực Nhanh Cao cấp"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "742 Đại lộ Hoàng Gia",
+      "addressLocality": "TP. Hồ Chí Minh",
+      "addressRegion": "SG",
+      "postalCode": "700000",
+      "addressCountry": "VN"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "09:00",
+        "closes": "23:00"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "1250"
+    }
+  }
+  </script>
+</head>
+<body class="app-body">
+  <!-- View Mode Switcher Header Bar -->
+  <aside class="mode-bar" aria-label="Bộ chuyển đổi chế độ xem">
+    <nav class="mode-nav" aria-label="Điều hướng chế độ">
+      <span class="mode-title">
+        <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
+        </svg>
+        Chế Độ Trải Nghiệm:
+      </span>
+      <menu class="mode-menu">
+        <li>
+          <button type="button" class="mode-btn active" id="btn-mode-customer" aria-pressed="true">
+            <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            Cổng Đặt Món Khách Hàng
+          </button>
+        </li>
+        <li>
+          <button type="button" class="mode-btn" id="btn-mode-pos" aria-pressed="false">
+            <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.25 2.25L15 7.5" />
+            </svg>
+            Hệ Thống POS &amp; Quản Lý Nhà Hàng
+          </button>
+        </li>
+        <li>
+          <button type="button" class="mode-btn" id="btn-mode-mobile" aria-pressed="false">
+            <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+            </svg>
+            Giao Diện Ứng Dụng Di Động
+          </button>
+        </li>
+      </menu>
+    </nav>
+  </aside>
+
+  <!-- Top Global Header -->
+  <header class="primary-header">
+    <div class="header-inner">
+      <a href="#home" class="brand-logo" aria-label="GourmetHub Trang chủ">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+          </svg>
+        </span>
+        <span class="logo-text">Gourmet<strong>Hub</strong></span>
+      </a>
+
+      <!-- Desktop Primary Navigation -->
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" aria-current="page">Trang Chủ</a></li>
+          <li><a href="#menu" class="nav-link">Thực Đơn</a></li>
+          <li><a href="#offers" class="nav-link">Khuyến Mãi</a></li>
+          <li><a href="#app" class="nav-link">Tải Ứng Dụng</a></li>
+          <li><a href="#contact" class="nav-link">Liên Hệ</a></li>
+        </ul>
+      </nav>
+
+      <!-- Global Actions (Search, Notifications, Cart Trigger, Profile) -->
+      <nav class="header-actions" aria-label="Tác vụ người dùng">
+        <form class="search-box" role="search" id="header-search-form" onsubmit="event.preventDefault();">
+          <label for="search-input" class="sr-only">Tìm kiếm món ăn, burger, đồ uống</label>
+          <svg class="h-icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input type="search" id="search-input" placeholder="Tìm kiếm món ăn ngon..." autocomplete="off">
+        </form>
+
+        <button type="button" class="action-btn cart-trigger" id="cart-toggle-btn" aria-label="Xem giỏ hàng" aria-expanded="false" aria-controls="cart-drawer">
+          <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119.993z" />
+          </svg>
+          <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
+        </button>
+
+        <figure class="user-profile">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Ảnh đại diện Sarah Connor" width="40" height="40">
+          <figcaption class="sr-only">Đăng nhập với Sarah Connor</figcaption>
+        </figure>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Container for the Application Views -->
+  <div class="view-viewport" id="viewport-container">
+
+    <!-- ========================================================
+         VIEW 1: CUSTOMER ORDERING PORTAL
+         ======================================================== -->
+    <main class="content-view customer-view active" id="view-customer">
+      
+      <!-- HERO SECTION -->
+      <section class="hero-section" id="home" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <span class="promo-pill">
+            <svg class="h-icon pill-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.6 11.25a.75.75 0 00-.51 1.286c1.19 1.19 2.5 2.152 3.86 2.857a7.514 7.514 0 004.992.511 9.71 9.71 0 005.158-3.927.75.75 0 00-.236-1.042A7.51 7.51 0 0117.25 9.75a7.527 7.527 0 01-1.396-4.321 9.75 9.75 0 00-2.891-3.143z" clip-rule="evenodd" />
+            </svg>
+            Ưu Đãi Giảm 20% Mỗi Ngày
+          </span>
+          <h1 id="hero-title" class="hero-headline">
+            Món Ăn Hảo Hạng <br>&amp; Giao Hàng <span class="highlight-green">Siêu Tốc</span>
+          </h1>
+          <p class="hero-subtext">
+            Thưởng thức burger thủ công hảo hạng, bít tết nướng thơm lừng và các món mì đậm đà do bếp trưởng hàng đầu chế biến, giao nhanh tận cửa không tiếp xúc.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#menu" class="btn btn-primary">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+              Đặt Món Ngay
+            </a>
+            <a href="#offers" class="btn btn-outline">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+              </svg>
+              Xem Ưu Đãi
+            </a>
+          </div>
+
+          <!-- Quick Stats Bar -->
+          <ul class="hero-stats" role="list">
+            <li>
+              <strong>15k+</strong>
+              <small>Thực khách hài lòng</small>
+            </li>
+            <li>
+              <strong>25 phút</strong>
+              <small>Giao hàng trung bình</small>
+            </li>
+            <li>
+              <strong>4.9 ★</strong>
+              <small>Từ 1.2k đánh giá</small>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hero Graphic with Circular Gourmet Plating -->
+        <figure class="hero-graphic" aria-label="Hình ảnh món ăn hảo hạng">
+          <div class="glow-ring" aria-hidden="true"></div>
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&auto=format&fit=crop&q=80" 
+               alt="Bít tết thăn bò ribeye nướng hảo hạng phục vụ trên đĩa gốm tối màu cùng hương thảo tươi và muối biển" 
+               class="hero-plate-img" 
+               width="520" 
+               height="520" 
+               loading="eager">
+          <aside class="floating-card discount-bubble" aria-label="Huy hiệu khuyến mãi">
+            <span class="bubble-tag">ƯU ĐÃI</span>
+            <strong class="bubble-discount">-20%</strong>
+            <small>Chỉ hôm nay</small>
+          </aside>
+          <aside class="floating-card prep-time-bubble" aria-label="Ước tính giao hàng">
+            <svg class="h-icon text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <strong>15-20 Phút</strong>
+              <small>Giao siêu tốc</small>
+            </div>
+          </aside>
+        </figure>
+      </section>
+
+      <!-- CATEGORY NAVIGATION / FILTER PILLS -->
+      <nav class="category-nav-section" aria-label="Danh mục thực đơn món ăn">
+        <div class="category-nav-header">
+          <div class="section-title-wrap">
+            <span class="badge-subtitle">Danh Mục Nổi Bật</span>
+            <h2 class="section-heading">Khám Phá Thực Đơn Tuyệt Hảo</h2>
+          </div>
+          <p class="section-desc">Nguyên liệu tươi ngon tuyển chọn kỹ lưỡng, chế biến nóng sốt mỗi ngày.</p>
+        </div>
+
+        <menu class="category-pills" role="tablist" id="category-filter-list">
+          <li role="presentation">
+            <button type="button" role="tab" class="cat-pill active" data-category="all" aria-selected="true">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+              </svg>
+              <span>Tất Cả Món</span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" role="tab" class="cat-pill" data-category="burger" aria-selected="false">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253" />
+              </svg>
+              <span>Burger</span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" role="tab" class="cat-pill" data-category="pizza" aria-selected="false">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+              </svg>
+              <span>Pizza</span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" role="tab" class="cat-pill" data-category="steak" aria-selected="false">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+              <span>Bít Tết &amp; Nướng</span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" role="tab" class="cat-pill" data-category="asian" aria-selected="false">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Món Á</span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" role="tab" class="cat-pill" data-category="drinks" aria-selected="false">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.942A2.25 2.25 0 0117.07 16.5H6.93a2.25 2.25 0 01-1.16-.324L4.2 15.3m15.6 0l1.139 4.557A1.125 1.125 0 0119.846 21H4.154a1.125 1.125 0 01-1.093-1.143L4.2 15.3" />
+              </svg>
+              <span>Đồ Uống</span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button type="button" role="tab" class="cat-pill" data-category="desserts" aria-selected="false">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H4.5a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0V21m-8.625-9.75h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+              </svg>
+              <span>Tráng Miệng</span>
+            </button>
+          </li>
+        </menu>
+      </nav>
+
+      <!-- FOOD MENU GRID (PRODUCTS) -->
+      <section class="menu-section" id="menu" aria-label="Thực đơn món ăn Gourmet">
+        <header class="menu-header-bar">
+          <div class="result-count">
+            Hiển thị <strong id="visible-count">8</strong> món ăn hấp dẫn
+          </div>
+          <div class="filter-sort-wrap">
+            <label for="sort-select" class="sr-only">Sắp xếp món ăn theo</label>
+            <select id="sort-select" class="custom-select">
+              <option value="popular">Phổ biến nhất</option>
+              <option value="price-low">Giá: Thấp đến Cao</option>
+              <option value="price-high">Giá: Cao đến Thấp</option>
+              <option value="rating">Đánh giá cao nhất</option>
+            </select>
+          </div>
+        </header>
+
+        <!-- Dynamic Card Grid -->
+        <div class="food-grid" id="food-grid-container" role="feed" aria-busy="false">
+          <!-- Food items rendered via app.js -->
+        </div>
+      </section>
+
+      <!-- PROMOTIONAL BANNER (30% OFF WEEKEND PROMO) -->
+      <section class="promo-banner" id="offers" aria-labelledby="promo-heading">
+        <div class="promo-inner">
+          <div class="promo-badge-tag">ƯU ĐÃI CÓ HẠN</div>
+          <h2 id="promo-heading" class="promo-title">
+            Giảm Ngay <span class="promo-highlight">30%</span> Cho Combo Cuối Tuần!
+          </h2>
+          <p class="promo-desc">
+            Sử dụng mã khuyến mãi <code class="promo-code">GOURMET30</code> khi thanh toán. Thưởng thức khay sushi cao cấp, burger 3 tầng phô mai và đồ uống pha chế giao tận nhà.
+          </p>
+          <div class="promo-actions">
+            <button type="button" class="btn btn-dark copy-code-btn" id="btn-copy-promo" data-code="GOURMET30">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+              <span>Sao Chép Mã: GOURMET30</span>
+            </button>
+            <a href="#menu" class="btn btn-outline-white">Xem Món Khuyến Mãi</a>
+          </div>
+        </div>
+        <figure class="promo-figure" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&auto=format&fit=crop&q=80" alt="Khay sushi combo ưu đãi đặc biệt" width="450" height="280">
+        </figure>
+      </section>
+
+      <!-- MOBILE APP PROMO SECTION -->
+      <section class="app-promo-section" id="app" aria-labelledby="app-title">
+        <figure class="app-mockup-graphic">
+          <img src="https://images.unsplash.com/photo-1589739842694-ed04c456c1ce?w=600&auto=format&fit=crop&q=80" alt="Bàn tay cầm điện thoại thông minh trước màn hình máy tính" width="420" height="480">
+        </figure>
+        <div class="app-content">
+          <span class="badge-subtitle">Không Lo Đói Bụng</span>
+          <h2 id="app-title" class="section-heading">Tải Ứng Dụng GourmetHub Để Đặt Món Nhanh Hơn</h2>
+          <p class="section-desc">
+            Theo dõi tài xế trực tiếp qua GPS, mở khóa các món ăn đặc quyền trong menu bí mật và tích x2 điểm thưởng cho mọi đơn hàng trên ứng dụng iOS &amp; Android.
+          </p>
+          <ul class="app-features-list" role="list">
+            <li>
+              <svg class="h-icon check-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.74-5.25z" clip-rule="evenodd" />
+              </svg>
+              <span>Theo dõi hành trình tài xế GPS trực tiếp từ bếp đến tận cửa</span>
+            </li>
+            <li>
+              <svg class="h-icon check-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.74-5.25z" clip-rule="evenodd" />
+              </svg>
+              <span>Đặt lại món ăn yêu thích nhanh chóng chỉ với 1 chạm</span>
+            </li>
+            <li>
+              <svg class="h-icon check-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.74-5.25z" clip-rule="evenodd" />
+              </svg>
+              <span>Thanh toán tức thì qua Apple Pay, Google Pay &amp; Ví điện tử</span>
+            </li>
+          </ul>
+
+          <div class="store-buttons">
+            <a href="#app-download" class="store-btn" aria-label="Tải về trên Apple App Store">
+              <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.61 1.34-.55.63-1.03 1.67-.9 2.7.99.08 2.01-.5 2.59-1.19z"/>
+              </svg>
+              <div class="store-text">
+                <small>Tải về trên</small>
+                <strong>App Store</strong>
+              </div>
+            </a>
+            <a href="#app-download" class="store-btn" aria-label="Tải trên Google Play">
+              <svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.793 12 3.61 22.186c-.36-.312-.61-.784-.61-1.353V3.167c0-.569.25-1.041.609-1.353zM15.207 13.414l2.122 2.121-12.062 6.953 9.94-9.074zm0-2.828L5.267 1.512l12.062 6.953-2.122 2.121zm1.414 1.414l3.182 1.837c.725.418.725 1.104 0 1.523l-3.182 1.838-2.121-2.122 2.121-2.121z"/>
+              </svg>
+              <div class="store-text">
+                <small>TẢI TRÊN</small>
+                <strong>Google Play</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS SECTION -->
+      <section class="reviews-section" aria-labelledby="reviews-title">
+        <div class="section-title-center">
+          <span class="badge-subtitle">Ý Kiến Khách Hàng</span>
+          <h2 id="reviews-title" class="section-heading">Hơn 50,000 Tín Đồ Ẩm Thực Tin Yêu</h2>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars" aria-label="Đánh giá 5 trên 5 sao">★★★★★</div>
+            <blockquote class="review-quote">
+              "Món Burger bò Wagyu sốt nấm truffle thực sự đỉnh cao. Giao hàng chưa đầy 20 phút, vẫn nóng hổi và đóng gói cực kỳ chỉn chu."
+            </blockquote>
+            <footer class="reviewer-meta">
+              <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&auto=format&fit=crop&q=80" alt="Bếp trưởng Marcus Vance" width="48" height="48" class="reviewer-avatar">
+              <div>
+                <cite class="reviewer-name">Marcus Vance</cite>
+                <span class="reviewer-status">Bếp Trưởng &amp; Chuyên Gia Ẩm Thực</span>
+              </div>
+            </footer>
+          </article>
+          
+          <article class="review-card">
+            <div class="review-stars" aria-label="Đánh giá 5 trên 5 sao">★★★★★</div>
+            <blockquote class="review-quote">
+              "Giao diện tối sang trọng và quy trình thanh toán mượt mà khiến đây là nền tảng đặt món tuyệt vời nhất. Theo dõi vị trí tài xế rất chuẩn xác!"
+            </blockquote>
+            <footer class="reviewer-meta">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&auto=format&fit=crop&q=80" alt="Elena Rostova" width="48" height="48" class="reviewer-avatar">
+              <div>
+                <cite class="reviewer-name">Elena Rostova</cite>
+                <span class="reviewer-status">Nhiếp Ảnh Gia &amp; Food Stylist</span>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================
+         VIEW 2: RESTAURANT POS & ANALYTICS DASHBOARD
+         ======================================================== -->
+    <main class="content-view pos-view" id="view-pos" hidden>
+      <div class="pos-layout">
+        
+        <!-- POS Left Navigation Sidebar -->
+        <aside class="pos-sidebar" aria-label="Điều hướng POS">
+          <div class="pos-brand">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+              </svg>
+            </span>
+            <span class="pos-terminal-name">Trạm POS #01</span>
+          </div>
+
+          <menu class="pos-nav-menu">
+            <li>
+              <button type="button" class="pos-nav-item active" data-pos-tab="orders">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+                <span>Thực Đơn Bán Hàng</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="pos-nav-item" data-pos-tab="analytics">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.25 2.25L15 7.5" />
+                </svg>
+                <span>Báo Cáo &amp; Phân Tích</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="pos-nav-item" data-pos-tab="tickets">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z" />
+                </svg>
+                <span>Phiếu Bếp (KDS)</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="pos-nav-item" data-pos-tab="settings">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.27.1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.27-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Cài Đặt</span>
+              </button>
+            </li>
+          </menu>
+
+          <footer class="pos-operator">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80" alt="Thu ngân John" width="36" height="36" class="operator-avatar">
+            <div class="operator-info">
+              <strong>John - Ca trực #2</strong>
+              <small>Quản Lý Đang Trực</small>
+            </div>
+          </footer>
+        </aside>
+
+        <!-- POS Main Work Area -->
+        <div class="pos-main-panel">
+          
+          <!-- Key Metrics / Stats Row -->
+          <section class="pos-stats-row" aria-label="Chỉ số hiệu suất nhà hàng">
+            <article class="stat-card">
+              <div class="stat-icon-box bg-green-glow">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Doanh Thu Hôm Nay</span>
+                <strong class="stat-val" id="stat-revenue">$3,842.50</strong>
+                <span class="stat-trend positive">+14.2% so với hôm qua</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon-box bg-coral-glow">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119.993z" />
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Tổng Số Đơn Hàng</span>
+                <strong class="stat-val" id="stat-orders">148</strong>
+                <span class="stat-trend positive">94% đúng giờ</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon-box bg-blue-glow">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                </svg>
+              </div>
+              <div class="stat-details">
+                <span class="stat-label">Bàn Đang Phục Vụ</span>
+                <strong class="stat-val">18 / 24</strong>
+                <span class="stat-trend neutral">75% công suất</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- SVG Revenue Trends Graph (Analytics Panel) -->
+          <section class="chart-section" aria-label="Biểu đồ doanh thu theo giờ">
+            <header class="chart-header">
+              <div>
+                <h3 class="chart-title">Xu Hướng Doanh Thu &amp; Số Lượng Đơn</h3>
+                <span class="chart-subtitle">Dữ liệu thời gian thực cập nhật mỗi 30 giây</span>
+              </div>
+              <menu class="chart-toggles">
+                <li><button type="button" class="btn-time active">Hôm nay</button></li>
+                <li><button type="button" class="btn-time">Theo tuần</button></li>
+                <li><button type="button" class="btn-time">Theo tháng</button></li>
+              </menu>
+            </header>
+
+            <figure class="svg-chart-wrapper" aria-label="Biểu đồ doanh thu">
+              <svg class="analytics-chart" viewBox="0 0 700 160" preserveAspectRatio="none" role="img">
+                <defs>
+                  <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#10B981" stop-opacity="0.4" />
+                    <stop offset="100%" stop-color="#10B981" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <!-- Grid Lines -->
+                <line x1="0" y1="30" x2="700" y2="30" stroke="#222a38" stroke-dasharray="4" />
+                <line x1="0" y1="70" x2="700" y2="70" stroke="#222a38" stroke-dasharray="4" />
+                <line x1="0" y1="110" x2="700" y2="110" stroke="#222a38" stroke-dasharray="4" />
+                <!-- Area -->
+                <path d="M0,130 Q70,90 140,110 T280,60 T420,80 T560,35 T700,50 L700,160 L0,160 Z" fill="url(#chartGrad)" />
+                <!-- Line -->
+                <path d="M0,130 Q70,90 140,110 T280,60 T420,80 T560,35 T700,50" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
+                <!-- Data Points -->
+                <circle cx="140" cy="110" r="4" fill="#10B981" stroke="#0d0f12" stroke-width="2" />
+                <circle cx="280" cy="60" r="4" fill="#10B981" stroke="#0d0f12" stroke-width="2" />
+                <circle cx="420" cy="80" r="4" fill="#10B981" stroke="#0d0f12" stroke-width="2" />
+                <circle cx="560" cy="35" r="4" fill="#10B981" stroke="#0d0f12" stroke-width="2" />
+                <circle cx="700" cy="50" r="4" fill="#10B981" stroke="#0d0f12" stroke-width="2" />
+              </svg>
+              <div class="chart-axis-labels" aria-hidden="true">
+                <span>10:00 SA</span>
+                <span>12:00 CH</span>
+                <span>02:00 CH</span>
+                <span>04:00 CH</span>
+                <span>06:00 CH</span>
+                <span>08:00 CH</span>
+                <span>10:00 CH</span>
+              </div>
+            </figure>
+          </section>
+
+          <!-- Live Kitchen Tickets Table -->
+          <section class="live-tickets-section" aria-label="Hàng đợi đơn hàng bếp">
+            <header class="tickets-header">
+              <h3>Đơn Hàng Bếp Trực Tiếp</h3>
+              <span class="active-badge"><span class="pulse-dot"></span> 4 Đơn Đang Chế Biến</span>
+            </header>
+            
+            <div class="table-responsive">
+              <table class="tickets-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Mã Đơn</th>
+                    <th scope="col">Loại Đơn</th>
+                    <th scope="col">Món Đã Đặt</th>
+                    <th scope="col">Tổng Tiền</th>
+                    <th scope="col">Thời Gian</th>
+                    <th scope="col">Trạng Thái</th>
+                    <th scope="col">Thao Tác</th>
+                  </tr>
+                </thead>
+                <tbody id="tickets-table-body">
+                  <tr>
+                    <td><strong>#1042</strong></td>
+                    <td><span class="badge badge-dinein">Bàn 05</span></td>
+                    <td>1x Burger Wagyu Truffle, 1x Khoai Tây Truffle</td>
+                    <td>$28.98</td>
+                    <td><time datetime="2026-09-07T12:45">12:45 CH</time></td>
+                    <td><span class="status-pill status-cooking">Đang Nấu</span></td>
+                    <td><button type="button" class="btn-xs btn-outline">Chuyển Tiếp</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#1041</strong></td>
+                    <td><span class="badge badge-takeaway">Mang Về</span></td>
+                    <td>2x Pizza Margherita Thủ Công, 2x Cola Tươi</td>
+                    <td>$43.96</td>
+                    <td><time datetime="2026-09-07T12:40">12:40 CH</time></td>
+                    <td><span class="status-pill status-ready">Sẵn Sàng</span></td>
+                    <td><button type="button" class="btn-xs btn-primary">Xuất Bếp</button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#1040</strong></td>
+                    <td><span class="badge badge-delivery">Giao Hàng</span></td>
+                    <td>1x Cơm Cá Hồi Teriyaki, 1x Bánh Crepe Matcha</td>
+                    <td>$31.98</td>
+                    <td><time datetime="2026-09-07T12:35">12:35 CH</time></td>
+                    <td><span class="status-pill status-delivered">Đang Giao</span></td>
+                    <td><button type="button" class="btn-xs btn-outline">Theo Dõi</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- ========================================================
+         VIEW 3: MOBILE APP FRAME PREVIEW
+         ======================================================== -->
+    <main class="content-view mobile-view" id="view-mobile" hidden>
+      <div class="mobile-frame-container">
+        <!-- Device Outer Chassis -->
+        <article class="phone-chassis" aria-label="Xem trước ứng dụng di động">
+          <div class="phone-notch">
+            <span class="camera-lens"></span>
+            <span class="speaker-grill"></span>
+          </div>
+
+          <div class="phone-screen-content">
+            <!-- Mobile App Internal Header -->
+            <header class="mobile-app-header">
+              <button type="button" class="icon-touch-btn" aria-label="Menu">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+              </button>
+              <div class="mobile-location">
+                <small>Giao đến</small>
+                <strong>742 Đại lộ Hoàng Gia...</strong>
+              </div>
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&auto=format&fit=crop&q=80" alt="Ảnh đại diện người dùng" class="mobile-avatar">
+            </header>
+
+            <!-- Mobile Mini Banner -->
+            <aside class="mobile-hero-card">
+              <span class="mini-tag">Món Ngon Trong Ngày</span>
+              <h4>Đại Tiệc Burger Wagyu Kép</h4>
+              <p>Giảm 20% cho đơn hàng đầu tiên trên ứng dụng</p>
+              <button type="button" class="btn-mini-order">Đặt Ngay</button>
+            </aside>
+
+            <!-- Mobile Category Scroll -->
+            <div class="mobile-category-strip">
+              <button type="button" class="m-cat-chip active">Tất Cả</button>
+              <button type="button" class="m-cat-chip">Burger</button>
+              <button type="button" class="m-cat-chip">Pizza</button>
+              <button type="button" class="m-cat-chip">Món Á</button>
+            </div>
+
+            <!-- Mobile Dish List -->
+            <div class="mobile-items-list" id="mobile-items-list">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Mobile Bottom Tab Bar -->
+            <nav class="mobile-tab-bar" aria-label="Điều hướng ứng dụng di động">
+              <button type="button" class="m-tab active" aria-label="Trang Chủ">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/><path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/></svg>
+                <span>Trang Chủ</span>
+              </button>
+              <button type="button" class="m-tab" aria-label="Khám Phá">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                <span>Khám Phá</span>
+              </button>
+              <button type="button" class="m-tab" aria-label="Giỏ Hàng">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119.993z"/></svg>
+                <span>Giỏ Hàng</span>
+              </button>
+              <button type="button" class="m-tab" aria-label="Cá Nhân">
+                <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                <span>Cá Nhân</span>
+              </button>
+            </nav>
+          </div>
+        </article>
+      </div>
+    </main>
+
+  </div><!-- /.view-viewport -->
+
+  <!-- ========================================================
+       SHARED ASIDE: CURRENT ORDER / POS CART DRAWER
+       ======================================================== -->
+  <aside class="cart-drawer" id="cart-drawer" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawer-title" class="drawer-heading">Đơn Hàng Hiện Tại</h2>
+        <span class="ticket-meta" id="ticket-number">Phiếu #1043 • Quầy 1</span>
+      </div>
+      <button type="button" class="btn-close-drawer" id="btn-close-cart" aria-label="Đóng bảng đơn hàng">
+        <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Dining Mode Selector -->
+    <fieldset class="dining-selector">
+      <legend class="sr-only">Chọn hình thức phục vụ</legend>
+      <label class="dining-option">
+        <input type="radio" name="dining-type" value="dinein" checked>
+        <span class="dining-pill">
+          <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" /></svg>
+          Tại Bàn
+        </span>
+      </label>
+      <label class="dining-option">
+        <input type="radio" name="dining-type" value="takeaway">
+        <span class="dining-pill">
+          <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119.993z" /></svg>
+          Mang Về
+        </span>
+      </label>
+      <label class="dining-option">
+        <input type="radio" name="dining-type" value="delivery">
+        <span class="dining-pill">
+          <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v12.75" /></svg>
+          Giao Hàng
+        </span>
+      </label>
+    </fieldset>
+
+    <!-- Cart Items List Container -->
+    <ul class="cart-items-list" id="cart-items-container" role="list" aria-live="polite">
+      <!-- Items generated dynamically by app.js -->
+    </ul>
+
+    <!-- Order Pricing Breakdown -->
+    <form class="order-summary-form" id="order-checkout-form" onsubmit="event.preventDefault();">
+      <fieldset class="summary-breakdown">
+        <legend class="sr-only">Tính toán hóa đơn</legend>
+        
+        <div class="summary-row">
+          <span>Tạm tính</span>
+          <output id="calc-subtotal" class="summary-val">$0.00</output>
+        </div>
+        <div class="summary-row">
+          <span>Thuế &amp; Phí dịch vụ (10%)</span>
+          <output id="calc-tax" class="summary-val">$0.00</output>
+        </div>
+        <div class="summary-row discount-row">
+          <span>Giảm giá</span>
+          <output id="calc-discount" class="summary-val text-green">-$0.00</output>
+        </div>
+        <hr class="summary-divider">
+        <div class="summary-row total-row">
+          <strong>Tổng thanh toán</strong>
+          <output id="calc-total" class="summary-val total-price">$0.00</output>
+        </div>
+      </fieldset>
+
+      <!-- Payment Method Selection -->
+      <fieldset class="payment-methods-box">
+        <legend class="legend-title">Phương Thức Thanh Toán</legend>
+        <div class="payment-options-grid">
+          <label class="pay-option">
+            <input type="radio" name="payment-method" value="cash" checked>
+            <span class="pay-card">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              <span>Tiền Mặt</span>
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment-method" value="card">
+            <span class="pay-card">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" /></svg>
+              <span>Thẻ Ngân Hàng</span>
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment-method" value="wallet">
+            <span class="pay-card">
+              <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" /></svg>
+              <span>Ví Điện Tử</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Submit Order Action -->
+      <button type="button" class="btn btn-checkout" id="btn-place-order">
+        <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+        <span>Đặt Hàng Ngay</span>
+      </button>
+    </form>
+  </aside>
+
+  <!-- Backdrop for Drawer / Modals -->
+  <div class="cart-backdrop" id="cart-backdrop" aria-hidden="true"></div>
+
+  <!-- ========================================================
+       ORDER CONFIRMATION DIALOG (HTML5 <dialog>)
+       ======================================================== -->
+  <dialog class="receipt-dialog" id="order-dialog" aria-labelledby="receipt-heading">
+    <div class="dialog-content">
+      <div class="success-icon-wrap" aria-hidden="true">
+        <svg class="h-icon-lg text-green" viewBox="0 0 24 24" fill="currentColor">
+          <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.74-5.25z" clip-rule="evenodd" />
+        </svg>
+      </div>
+      <h3 id="receipt-heading" class="dialog-title">Đặt Hàng Thành Công!</h3>
+      <p class="dialog-desc">Nhà bếp đã nhận được đơn hàng của bạn và bắt đầu chế biến ngay lập tức.</p>
+      
+      <section class="receipt-paper" aria-label="Hóa đơn in bếp">
+        <header class="receipt-header">
+          <strong>Nhà Hàng GourmetHub</strong>
+          <small>Hóa Đơn Thanh Toán • <time id="receipt-time"></time></small>
+          <span class="receipt-tag" id="receipt-id">#PHIẾU-1043</span>
+        </header>
+        <ul class="receipt-items-list" id="receipt-items-summary" role="list">
+          <!-- Populated by JS -->
+        </ul>
+        <footer class="receipt-footer">
+          <div class="r-row"><span>Tổng thanh toán:</span> <strong id="receipt-total-amount">$0.00</strong></div>
+          <div class="r-row"><span>Phương thức:</span> <span id="receipt-pay-method">TIỀN MẶT</span></div>
+        </footer>
+      </section>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" id="btn-print-receipt">
+          <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m11.318-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.079.768-2.014 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+          </svg>
+          In Phiếu Bếp
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-close-dialog">Hoàn Tất</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================
+       PRIMARY SITE FOOTER
+       ======================================================== -->
+  <footer class="site-footer" id="contact" aria-label="Thông tin chân trang & liên hệ">
+    <div class="footer-grid">
+      <!-- Col 1: Brand & Bio -->
+      <section class="footer-col">
+        <a href="#home" class="brand-logo footer-logo" aria-label="GourmetHub Trang chủ">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+          </span>
+          <span class="logo-text">Gourmet<strong>Hub</strong></span>
+        </a>
+        <p class="footer-tagline">
+          Nâng tầm trải nghiệm ẩm thực mỗi ngày với công thức hảo hạng, hệ thống quản lý bếp POS thông minh và dịch vụ giao hàng nhanh chóng không tiếp xúc.
+        </p>
+        <address class="footer-address">
+          <p>
+            <svg class="h-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+            742 Đại lộ Hoàng Gia, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh
+          </p>
+          <p>
+            <svg class="h-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
+            1900 6868 (Hotline 24/7)
+          </p>
+        </address>
+      </section>
+
+      <!-- Col 2: Quick Links -->
+      <nav class="footer-col" aria-label="Liên kết nhanh chân trang">
+        <h4 class="footer-heading">Liên Kết Nhanh</h4>
+        <ul class="footer-links" role="list">
+          <li><a href="#menu">Thực Đơn Hảo Hạng</a></li>
+          <li><a href="#offers">Ưu Đãi &amp; Mã Giảm Giá</a></li>
+          <li><a href="#app">Tải Ứng Dụng Di Động</a></li>
+          <li><a href="#view-pos" id="footer-link-pos">Cổng POS Nhân Viên</a></li>
+          <li><a href="#privacy">Chính Sách &amp; Điều Khoản</a></li>
+        </ul>
+      </nav>
+
+      <!-- Col 3: Kitchen Opening Hours -->
+      <section class="footer-col">
+        <h4 class="footer-heading">Giờ Phục Vụ Bếp</h4>
+        <ul class="hours-list" role="list">
+          <li>
+            <span>Thứ Hai – Thứ Sáu:</span>
+            <time datetime="09:00">09:00 SA</time> – <time datetime="23:00">11:00 CH</time>
+          </li>
+          <li>
+            <span>Thứ Bảy &amp; Chủ Nhật:</span>
+            <time datetime="10:00">10:00 SA</time> – <time datetime="00:00">12:00 ĐÊM</time>
+          </li>
+          <li>
+            <span class="kitchen-status-pill open">
+              <span class="pulse-dot"></span> Bếp Đang Mở Cửa
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Col 4: Newsletter Subscription -->
+      <section class="footer-col">
+        <h4 class="footer-heading">Gia Nhập VIP Club</h4>
+        <p class="newsletter-sub">Nhận thực đơn nếm thử độc quyền từ bếp trưởng và các voucher ưu đãi 20% gửi trực tiếp vào email của bạn.</p>
+        <form class="newsletter-form" id="newsletter-form" onsubmit="event.preventDefault();">
+          <label for="newsletter-email" class="sr-only">Địa chỉ email</label>
+          <input type="email" id="newsletter-email" placeholder="Nhập địa chỉ email của bạn..." required>
+          <button type="submit" class="btn btn-primary btn-subscribe" aria-label="Đăng ký nhận tin">
+            <svg class="h-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+            </svg>
+          </button>
+        </form>
+        <span id="newsletter-feedback" class="feedback-msg" aria-live="polite"></span>
+      </section>
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 GourmetHub Technologies Inc. Mọi quyền được bảo lưu. Thiết kế chuẩn Semantic HTML5, Poppins &amp; Heroicons.</p>
+      <div class="security-badges">
+        <span>Mã Hóa Bảo Mật SSL 256-Bit</span> • <span>Đạt Chuẩn PCI-DSS Cấp 1</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main Application Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>
